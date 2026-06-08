@@ -16,6 +16,10 @@ position_3d.SDO_POINT.X AS m4_x
 FROM sns_spatial_memories t
 WHERE ROWNUM <= 1
 ORDER BY memory_id"""
+cur.execute(sql)
+if cur.description is None:
+    print('NO ROWS OR EXEC FAILED')
+    import sys; sys.exit(1)
 cols = [d[0] for d in cur.description]
 print('COLS:', cols)
 row = cur.fetchone()
